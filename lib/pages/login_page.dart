@@ -13,6 +13,15 @@ class LoginPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(height: 50),
+            Center(
+               child: Image.asset(
+                  'assets/icons/Reading_book.jpg',
+                   height: 180,
+                   width: 180,
+                   fit: BoxFit.contain,
+                 ),
+                ),
+                
             Text('Welcome back!',
             style: TextStyle(
               fontSize: 27,
