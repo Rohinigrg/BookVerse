@@ -15,6 +15,9 @@ class _SignupPageState extends State<SignupPage> {
   final TextEditingController passwordController=TextEditingController();
   final TextEditingController confirmPasswordController= TextEditingController();
 
+  bool passwordVisible = false;
+  bool confirmPasswordVisible = false;
+
   final _globalKey =GlobalKey<FormState>();
 
   @override
@@ -81,13 +84,18 @@ class _SignupPageState extends State<SignupPage> {
 
                   SizedBox(height: 20),
 
-                   MyTextFormFieldWidget(
+                  MyTextFormFieldWidget(
                     controller: passwordController,
                     labelText: 'Password',
                     errorText: 'Please enter your password',
                     keyboardType: TextInputType.text,
                     prefixIcon: Icons.lock,
-                    isObscure: true,
+                    isObscure: !passwordVisible,
+                    onVisibilityToggle: () {
+                      setState(() {
+                        passwordVisible = !passwordVisible;
+                      });
+                    },
                   ),
 
                   SizedBox(height: 20),
@@ -98,7 +106,12 @@ class _SignupPageState extends State<SignupPage> {
                     errorText: 'Please confirm your password',
                     keyboardType: TextInputType.text,
                     prefixIcon: Icons.lock,
-                    isObscure: true,
+                    isObscure: !confirmPasswordVisible,
+                    onVisibilityToggle: () {
+                      setState(() {
+                        confirmPasswordVisible = !confirmPasswordVisible;
+                      });
+                    },
                   ),
 
                   SizedBox(height: 39),
