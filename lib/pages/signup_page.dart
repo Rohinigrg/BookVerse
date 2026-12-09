@@ -102,7 +102,34 @@ class _SignupPageState extends State<SignupPage> {
                   ),
 
                   SizedBox(height: 39),
-                  
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        if (_globalKey.currentState!.validate()) {
+                          if (passwordController.text !=
+                              confirmPasswordController.text) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Passwords do not match'),
+                              ),
+                            );
+                          } else {
+                            print('Sign Up Successful');
+                          }
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF914A16),
+                      ),
+                      child: const Text(
+                        'Sign Up',
+                        style: TextStyle(color: Colors.white),
+                      ),
+                    ),
+                  ),
+
                   SizedBox(height: 20),
 
                   Padding(
@@ -129,7 +156,7 @@ class _SignupPageState extends State<SignupPage> {
 
                        SizedBox(height: 3),
 
-                       
+                      
                 ],
               ),
             ),
