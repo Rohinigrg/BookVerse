@@ -178,7 +178,26 @@ class _SignupPageState extends State<SignupPage> {
 
                        SizedBox(height: 3),
 
-                       
+                       Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text('Already have an account?'),
+                          TextButton(onPressed: (){
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context)=> const LoginPage(),
+                                ),);
+                          }, 
+                          child: Text('Log in',
+                          style: TextStyle(
+                            color: Colors.black,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          ),
+                          ),
+                        ],
+                       ),
                 ],
               ),
             ),
