@@ -9,7 +9,7 @@ class MyTextFormFieldWidget extends StatelessWidget {
     required this.errorText,
     required this.keyboardType,
     required this.prefixIcon,
-    required this.onVisibilityToggle,
+    this.onVisibilityToggle,
     this.isObscure = false,
   });
 

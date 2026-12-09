@@ -85,13 +85,18 @@ class _LoginPageState extends State<LoginPage>{
             const SizedBox(height: 20),
 
             MyTextFormFieldWidget(
-              controller: passwordController, 
-              labelText: 'Password', 
-              errorText: 'Please enter your password', 
-              keyboardType: TextInputType.text, 
+              controller: passwordController,
+              labelText: 'Password',
+              errorText: 'Please enter your password',
+              keyboardType: TextInputType.text,
               prefixIcon: Icons.lock,
-              isObscure: true
-              ),
+              isObscure: !passwordVisible,
+              onVisibilityToggle: () {
+                setState(() {
+                  passwordVisible = !passwordVisible;
+                });
+              },
+            ),
 
               // Forgot Password
             Align(
