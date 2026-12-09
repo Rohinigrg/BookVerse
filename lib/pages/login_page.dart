@@ -83,7 +83,7 @@ class _LoginPageState extends State<LoginPage>{
 
             MyTextFormFieldWidget(
               controller: passwordController, 
-              labelText: 'password', 
+              labelText: 'Password', 
               errorText: 'Please enter your password', 
               keyboardType: TextInputType.text, 
               prefixIcon: Icons.lock,
@@ -98,7 +98,7 @@ class _LoginPageState extends State<LoginPage>{
                  child: const Text(
                     'Forgot Password?',
                     style: TextStyle(
-                      color: Color(0xFF914A16),
+                      color: Color.fromARGB(255, 118, 57, 14),
                     ),
                   ),
                 ),
@@ -119,7 +119,7 @@ class _LoginPageState extends State<LoginPage>{
                         }
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF914A16),
+                        backgroundColor: const Color.fromARGB(255, 113, 56, 14),
                       ),
 
                       child: const Text('Log in',
@@ -193,7 +193,7 @@ class _LoginPageState extends State<LoginPage>{
                       child: Text(
                         'Sign Up',
                         style: TextStyle(
-                          color:Color(0xFF914A16),
+                          color:Color.fromARGB(255, 101, 49, 12),
                           fontWeight: FontWeight.bold,  
                         ),
                       ),
