@@ -19,6 +19,8 @@ class _LoginPageState extends State<LoginPage>{
 
   final _globalKey=GlobalKey<FormState>();
 
+  bool passwordVisible = false;
+
   @override
   void dispose(){
     emailController.dispose();

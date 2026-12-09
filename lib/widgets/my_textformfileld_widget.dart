@@ -9,6 +9,7 @@ class MyTextFormFieldWidget extends StatelessWidget {
     required this.errorText,
     required this.keyboardType,
     required this.prefixIcon,
+    required this.onVisibilityToggle,
     this.isObscure = false,
   });
 
@@ -17,6 +18,7 @@ class MyTextFormFieldWidget extends StatelessWidget {
   final String errorText;
   final TextInputType keyboardType;
   final IconData prefixIcon;
+  final VoidCallback? onVisibilityToggle;
   final bool isObscure;
 
   @override
@@ -32,7 +34,15 @@ class MyTextFormFieldWidget extends StatelessWidget {
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15),
         ),
-      ),
+        suffixIcon: onVisibilityToggle == null
+           ? null
+           : IconButton(
+              icon: Icon(
+                 isObscure ? Icons.visibility_off : Icons.visibility,
+              ),
+             onPressed: onVisibilityToggle,
+          ),
+        ),
 
       validator: (value) {
         if (value == null || value.isEmpty) {
