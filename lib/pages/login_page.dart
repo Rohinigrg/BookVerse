@@ -1,7 +1,8 @@
+import 'package:book_verse/widgets/my_textformfileld_widget.dart';
 import 'package:flutter/material.dart';
 
-class LoginPage extends StatelessWidget {
-  const new({super.key});
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
 
   @override
   State<LoginPage> createState()=> _LoginPageState();
@@ -23,7 +24,7 @@ class _LoginPageState extends State<LoginPage>{
     passwordController.dispose();
     super.dispose();
   }
-}
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -70,23 +71,141 @@ class _LoginPageState extends State<LoginPage>{
 
           const SizedBox(height: 35),
 
-          const Text('Email address'),
-
-          const SizedBox(height: 10),
-
-          TextField(
-            keyboardType: TextInputType.emailAddress,
-            decoration: InputDecoration(
-              hintText: 'Enter your email',
-              filled: true,
-              fillColor: Colors.white,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(15),
-                borderSide: BorderSide.none,
-              )
+          MyTextFormFieldWidget(
+            controller: emailController, 
+            labelText: 'Email address', 
+            errorText: 'Please enter your email', 
+            keyboardType: TextInputType.emailAddress, 
+            prefixIcon: Icons.email,
             ),
-          )
-          ],
-        ),) ),
+
+            const SizedBox(height: 20),
+
+            MyTextFormFieldWidget(
+              controller: passwordController, 
+              labelText: 'password', 
+              errorText: 'Please enter your password', 
+              keyboardType: TextInputType.text, 
+              prefixIcon: Icons.lock,
+              isObscure: true
+              ),
+
+              // Forgot Password
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                 onPressed: () {},
+                 child: const Text(
+                    'Forgot Password?',
+                    style: TextStyle(
+                      color: Color(0xFF914A16),
+                    ),
+                  ),
+                ),
+              ),
+              
+              const SizedBox(height: 15),
+
+                  // Login button
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+
+                    child: ElevatedButton(
+                      onPressed: () {
+                        if (_globalKey.currentState!.validate()) {
+                          print(emailController.text);
+                          print(passwordController.text);
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF914A16),
+                      ),
+
+                      child: const Text('Log in',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 17
+
+                      ),),
+                    ),
+                  ),
+
+                  const SizedBox(height: 13),
+
+                  Padding(
+                    padding: const EdgeInsetsGeometry.symmetric(horizontal: 20),
+                    child: Row(
+                      children: [
+                        const Expanded(
+                          child: Divider(color: Colors.grey),
+                          ),
+                          const Padding(
+                            padding: EdgeInsetsGeometry.symmetric(horizontal: 15),
+                            child: Text(
+                              'OR',
+                              style: TextStyle(color: Colors.black),
+                            ),
+                            ),
+                            const Expanded(child: Divider(color: Colors.grey),
+                            ),
+                        ],
+                      ),
+                  ),
+
+                  const SizedBox(height: 10),
+                  
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: OutlinedButton(onPressed: (){}, 
+                    style: OutlinedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Image.asset(
+                          'assets/icons/google_logo.png',
+                          height: 22,
+                          width: 22, 
+                    ),
+                    Text(
+                      'Continue with Google',
+                      style: TextStyle(
+                        color: Color(0xFF302820),
+                        fontSize: 17
+                      ),
+                    ),
+                    ],
+                    ),
+                  ),
+                  ),
+                   Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text("Don't have an account?"),
+
+                      TextButton(onPressed: (){}, 
+                      child: Text(
+                        'Sign Up',
+                        style: TextStyle(
+                          color:Color(0xFF914A16),
+                          fontWeight: FontWeight.bold,  
+                        ),
+                      ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ) 
+          ),
+        ),
+      ),
     );
   }
+}
