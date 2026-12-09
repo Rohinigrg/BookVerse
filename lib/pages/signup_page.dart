@@ -152,11 +152,33 @@ class _SignupPageState extends State<SignupPage> {
 
                        const SizedBox(height: 20),
 
-                       
+                       SizedBox(
+                        width: double.infinity,
+                        height: 50,
+                        child: OutlinedButton(
+                          onPressed: (){}, 
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Image.asset(
+                                'assets/icons/google_logo.png',
+                                height: 22,
+                                width: 22,
+                              
+                              ),
+
+                              const SizedBox(width: 10),
+                              Text('Continue with Google',
+                              style: TextStyle(
+                                color: Colors.black,
+                              ),),
+                            ],
+                          ),),
+                       ),
 
                        SizedBox(height: 3),
 
-                      
+                       
                 ],
               ),
             ),
