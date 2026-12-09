@@ -1,15 +1,141 @@
+import 'package:book_verse/pages/login_page.dart';
+import 'package:book_verse/widgets/my_textformfileld_widget.dart';
 import 'package:flutter/material.dart';
 
 class SignupPage extends StatefulWidget {
-  const new({super.key});
+  const new SignupPage({super.key});
 
   @override
   State<SignupPage> createState() => _SignupPageState();
 }
 
 class _SignupPageState extends State<SignupPage> {
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController emailController= TextEditingController();
+  final TextEditingController passwordController=TextEditingController();
+  final TextEditingController confirmPasswordController= TextEditingController();
+
+  final _globalKey =GlobalKey<FormState>();
+
+  @override
+  void dispose(){
+    nameController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      backgroundColor: const Color(0xFFFCF9F6),
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.all(25),
+          child: Form(
+            key: _globalKey,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: 100),
+
+                  Center(
+                    child:Text('Create Account',
+                    style: TextStyle(
+                      fontSize: 27,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF302820),
+                    ),
+                    ) ,),
+
+                    SizedBox(height: 4),
+
+                    Center(
+                      child: Text('Sign up to start your reading journey!',
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.black,
+                      ),),
+                    ),
+
+                    SizedBox(height: 72),
+
+                    MyTextFormFieldWidget(controller: nameController, 
+                    labelText: 'Full Name', 
+                    errorText: 'Please enter you full name', 
+                    keyboardType: TextInputType.name, 
+                    prefixIcon: Icons.person,
+                    ),
+
+                    SizedBox(height: 20),
+
+                     MyTextFormFieldWidget(
+                    controller: emailController,
+                    labelText: 'Email address',
+                    errorText: 'Please enter your email',
+                    keyboardType: TextInputType.emailAddress,
+                    prefixIcon: Icons.email,
+                  ),
+
+                  SizedBox(height: 20),
+
+                   MyTextFormFieldWidget(
+                    controller: passwordController,
+                    labelText: 'Password',
+                    errorText: 'Please enter your password',
+                    keyboardType: TextInputType.text,
+                    prefixIcon: Icons.lock,
+                    isObscure: true,
+                  ),
+
+                  SizedBox(height: 20),
+
+                  MyTextFormFieldWidget(
+                    controller: confirmPasswordController,
+                    labelText: 'Confirm Password',
+                    errorText: 'Please confirm your password',
+                    keyboardType: TextInputType.text,
+                    prefixIcon: Icons.lock,
+                    isObscure: true,
+                  ),
+
+                  SizedBox(height: 39),
+                  
+                  SizedBox(height: 20),
+
+                  Padding(
+                    padding: EdgeInsetsGeometry.symmetric(horizontal: 40),
+                    child: Row(
+                      children: [
+                        const Expanded(
+                          child: Divider(color: Colors.grey),
+                        ),
+                          const Padding(
+                            padding: EdgeInsetsGeometry.symmetric(horizontal: 15),
+                            child: Text('OR'),
+                            ),
+                            const Expanded(
+                              child: Divider(color: Colors.grey),
+                              ),
+                           ],
+                         ),
+                       ),
+
+                       const SizedBox(height: 20),
+
+                       
+
+                       SizedBox(height: 3),
+
+                       
+                ],
+              ),
+            ),
+          ),
+          )
+        ),
+    );
   }
 }

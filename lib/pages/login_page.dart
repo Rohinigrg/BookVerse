@@ -1,3 +1,4 @@
+import 'package:book_verse/pages/signup_page.dart';
 import 'package:book_verse/widgets/my_textformfileld_widget.dart';
 import 'package:flutter/material.dart';
 
@@ -189,7 +190,14 @@ class _LoginPageState extends State<LoginPage>{
                     children: [
                       Text("Don't have an account?"),
 
-                      TextButton(onPressed: (){}, 
+                      TextButton(onPressed: (){
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const SignupPage.SignupPage(),
+                          ),
+                        );
+                      }, 
                       child: Text(
                         'Sign Up',
                         style: TextStyle(
