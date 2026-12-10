@@ -5,6 +5,10 @@ class UserdashboardPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      backgroundColor: const Color.fromARGB(255, 248, 237, 233),
+      body: SafeArea(
+        child:Container() ),
+    );
   }
 }

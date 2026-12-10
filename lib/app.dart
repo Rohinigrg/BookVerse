@@ -1,5 +1,5 @@
-import 'package:book_verse/pages/login_page.dart';
-import 'package:book_verse/pages/signup_page.dart';
+import 'package:book_verse/pages/splashscreen_page.dart';
+import 'package:book_verse/pages/userdashboard_page.dart';
 import 'package:flutter/material.dart';
 
 class MyApp extends StatelessWidget {
@@ -8,7 +8,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: LoginPage(),
+      home: SplashscreenPage(),
     );
   }
 }

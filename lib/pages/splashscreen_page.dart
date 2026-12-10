@@ -1,7 +1,30 @@
+import 'package:book_verse/pages/login_page.dart';
 import 'package:flutter/material.dart';
 
-class SplashscreenPage extends StatelessWidget {
-  const new({super.key});
+class SplashscreenPage extends StatefulWidget {
+  const SplashscreenPage({super.key});
+
+  @override
+  State<SplashscreenPage> createState() => _SplashscreenPageState();
+}
+
+class _SplashscreenPageState extends State<SplashscreenPage> {
+
+  @override
+  void initState(){
+    super.initState();
+
+    Future.delayed(const Duration(seconds: 3),(){
+      if (!mounted) return;
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+        builder:(context) => const LoginPage(),
+         ),
+     );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
