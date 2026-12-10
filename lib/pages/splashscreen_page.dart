@@ -1,4 +1,4 @@
-import 'package:book_verse/pages/login_page.dart';
+import 'package:book_verse/pages/onboardingfirst_page.dart';
 import 'package:flutter/material.dart';
 
 class SplashscreenPage extends StatefulWidget {
@@ -20,9 +20,9 @@ class _SplashscreenPageState extends State<SplashscreenPage> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-        builder:(context) => const LoginPage(),
-         ),
-     );
+          builder: (context) => const OnboardingFirstPage(),
+          ),
+        );
     });
   }
 
