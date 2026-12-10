@@ -1,4 +1,5 @@
 import 'package:book_verse/pages/signup_page.dart';
+import 'package:book_verse/pages/userdashboard_page.dart';
 import 'package:book_verse/widgets/my_textformfileld_widget.dart';
 import 'package:flutter/material.dart';
 
@@ -122,8 +123,11 @@ class _LoginPageState extends State<LoginPage>{
                     child: ElevatedButton(
                       onPressed: () {
                         if (_globalKey.currentState!.validate()) {
-                          print(emailController.text);
-                          print(passwordController.text);
+                         Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const UserdashboardPage(),
+                          ),);
                         }
                       },
                       style: ElevatedButton.styleFrom(
