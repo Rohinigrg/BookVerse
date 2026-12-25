@@ -1,9 +1,10 @@
+import 'package:material_ui/material_ui.dart';
 import 'package:book_verse/pages/login_page.dart';
 import 'package:book_verse/widgets/my_textformfileld_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:book_verse/widgets/mybutton_widgets.dart';
 
 class SignupPage extends StatefulWidget {
-  const new SignupPage({super.key});
+  const SignupPage({super.key});
 
   @override
   State<SignupPage> createState() => _SignupPageState();
@@ -11,17 +12,18 @@ class SignupPage extends StatefulWidget {
 
 class _SignupPageState extends State<SignupPage> {
   final TextEditingController nameController = TextEditingController();
-  final TextEditingController emailController= TextEditingController();
-  final TextEditingController passwordController=TextEditingController();
-  final TextEditingController confirmPasswordController= TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
 
   bool passwordVisible = false;
   bool confirmPasswordVisible = false;
 
-  final _globalKey =GlobalKey<FormState>();
+  final _globalKey = GlobalKey<FormState>();
 
   @override
-  void dispose(){
+  void dispose() {
     nameController.dispose();
     emailController.dispose();
     passwordController.dispose();
@@ -45,36 +47,38 @@ class _SignupPageState extends State<SignupPage> {
                   SizedBox(height: 100),
 
                   Center(
-                    child:Text('Create Account',
-                    style: TextStyle(
-                      fontSize: 27,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF302820),
-                    ),
-                    ) ,),
-
-                    SizedBox(height: 4),
-
-                    Center(
-                      child: Text('Sign up to start your reading journey!',
+                    child: Text(
+                      'Create Account',
                       style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.black,
-                      ),),
+                        fontSize: 27,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF302820),
+                      ),
                     ),
+                  ),
 
-                    SizedBox(height: 72),
+                  SizedBox(height: 4),
 
-                    MyTextFormFieldWidget(controller: nameController, 
-                    labelText: 'Full Name', 
-                    errorText: 'Please enter you full name', 
-                    keyboardType: TextInputType.name, 
+                  Center(
+                    child: Text(
+                      'Sign up to start your reading journey!',
+                      style: TextStyle(fontSize: 16, color: Colors.black),
+                    ),
+                  ),
+
+                  SizedBox(height: 72),
+
+                  MyTextFormFieldWidget(
+                    controller: nameController,
+                    labelText: 'Full Name',
+                    errorText: 'Please enter you full name',
+                    keyboardType: TextInputType.name,
                     prefixIcon: Icons.person,
-                    ),
+                  ),
 
-                    SizedBox(height: 20),
+                  SizedBox(height: 20),
 
-                     MyTextFormFieldWidget(
+                  MyTextFormFieldWidget(
                     controller: emailController,
                     labelText: 'Email address',
                     errorText: 'Please enter your email',
@@ -115,33 +119,28 @@ class _SignupPageState extends State<SignupPage> {
                   ),
 
                   SizedBox(height: 39),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 50,
-                    child: ElevatedButton(
-                      onPressed: () {
-                        if (_globalKey.currentState!.validate()) {
-                          if (passwordController.text !=
-                              confirmPasswordController.text) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Passwords do not match'),
-                              ),
-                            );
-                          } else {
-                            print('Sign Up Successful');
-                          }
+                  // Sign Up button
+                  MybuttonWidgets(
+                    text: 'Sign Up',
+                    onPressed: () {
+                      if (_globalKey.currentState!.validate()) {
+                        if (passwordController.text !=
+                            confirmPasswordController.text) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Passwords do not match'),
+                            ),
+                          );
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('Sign Up Successful')),
+                          );
                         }
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF914A16),
-                      ),
-                      child: const Text(
-                        'Sign Up',
-                        style: TextStyle(color: Colors.white),
-                      ),
-                    ),
+                      }
+                    },
                   ),
+
+                  const SizedBox(height: 20),
 
                   SizedBox(height: 20),
 
@@ -149,74 +148,73 @@ class _SignupPageState extends State<SignupPage> {
                     padding: EdgeInsetsGeometry.symmetric(horizontal: 40),
                     child: Row(
                       children: [
-                        const Expanded(
-                          child: Divider(color: Colors.grey),
+                        const Expanded(child: Divider(color: Colors.grey)),
+                        const Padding(
+                          padding: EdgeInsetsGeometry.symmetric(horizontal: 15),
+                          child: Text('OR'),
                         ),
-                          const Padding(
-                            padding: EdgeInsetsGeometry.symmetric(horizontal: 15),
-                            child: Text('OR'),
-                            ),
-                            const Expanded(
-                              child: Divider(color: Colors.grey),
-                              ),
-                           ],
-                         ),
-                       ),
+                        const Expanded(child: Divider(color: Colors.grey)),
+                      ],
+                    ),
+                  ),
 
-                       const SizedBox(height: 20),
+                  const SizedBox(height: 20),
 
-                       SizedBox(
-                        width: double.infinity,
-                        height: 50,
-                        child: OutlinedButton(
-                          onPressed: (){}, 
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Image.asset(
-                                'assets/icons/google_logo.png',
-                                height: 22,
-                                width: 22,
-                              
-                              ),
-
-                              const SizedBox(width: 10),
-                              Text('Continue with Google',
-                              style: TextStyle(
-                                color: Colors.black,
-                              ),),
-                            ],
-                          ),),
-                       ),
-
-                       SizedBox(height: 3),
-
-                       Row(
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: OutlinedButton(
+                      onPressed: () {},
+                      child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text('Already have an account?'),
-                          TextButton(onPressed: (){
-                            Navigator.pushReplacement(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context)=> const LoginPage(),
-                                ),);
-                          }, 
-                          child: Text('Log in',
+                          Image.asset(
+                            'assets/icons/google_logo.png',
+                            height: 22,
+                            width: 22,
+                          ),
+
+                          const SizedBox(width: 10),
+                          Text(
+                            'Continue with Google',
+                            style: TextStyle(color: Colors.black),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+
+                  SizedBox(height: 3),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text('Already have an account?'),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const LoginPage(),
+                            ),
+                          );
+                        },
+                        child: Text(
+                          'Log in',
                           style: TextStyle(
                             color: Colors.black,
                             fontWeight: FontWeight.bold,
                           ),
-                          ),
-                          ),
-                        ],
-                       ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ),
           ),
-          )
         ),
+      ),
     );
   }
 }

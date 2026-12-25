@@ -1,7 +1,8 @@
 import 'package:book_verse/pages/signup_page.dart';
 import 'package:book_verse/pages/userdashboard_page.dart';
 import 'package:book_verse/widgets/my_textformfileld_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:book_verse/widgets/mybutton_widgets.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -115,33 +116,19 @@ class _LoginPageState extends State<LoginPage>{
               
               const SizedBox(height: 15),
 
-                  // Login button
-                  SizedBox(
-                    width: double.infinity,
-                    height: 50,
-
-                    child: ElevatedButton(
+                    MybuttonWidgets(
+                      text: 'Log in',
                       onPressed: () {
                         if (_globalKey.currentState!.validate()) {
-                         Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const UserdashboardPage(),
-                          ),);
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const UserdashboardPage(),
+                            ),
+                          );
                         }
                       },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color.fromARGB(255, 113, 56, 14),
-                      ),
-
-                      child: const Text('Log in',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 17
-
-                      ),),
                     ),
-                  ),
 
                   const SizedBox(height: 13),
 
@@ -205,7 +192,7 @@ class _LoginPageState extends State<LoginPage>{
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => const SignupPage.SignupPage(),
+                            builder: (context) => const SignupPage(),
                           ),
                         );
                       }, 

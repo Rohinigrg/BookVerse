@@ -1,5 +1,5 @@
 import 'package:book_verse/pages/splashscreen_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MyApp extends StatelessWidget {
   const new({super.key});

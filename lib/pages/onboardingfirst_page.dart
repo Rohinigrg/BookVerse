@@ -1,7 +1,7 @@
 
 import 'package:book_verse/pages/onboardingsecond_page.dart';
 import 'package:book_verse/pages/onboardingthird_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:book_verse/pages/login_page.dart';
 
 class OnboardingFirstPage extends StatefulWidget {

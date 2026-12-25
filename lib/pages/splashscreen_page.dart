@@ -1,5 +1,5 @@
 import 'package:book_verse/pages/onboardingfirst_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SplashscreenPage extends StatefulWidget {
   const SplashscreenPage({super.key});
@@ -14,7 +14,7 @@ class _SplashscreenPageState extends State<SplashscreenPage> {
   void initState(){
     super.initState();
 
-    Future.delayed(const Duration(seconds: 3),(){
+    Future.delayed(const Duration(seconds: 4),(){
       if (!mounted) return;
 
       Navigator.pushReplacement(
