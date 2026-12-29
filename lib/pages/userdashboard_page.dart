@@ -1,7 +1,9 @@
-import 'package:book_verse/pages/bottom_pages/cart_page.dart';
-import 'package:book_verse/pages/bottom_pages/favoutite_page.dart';
-import 'package:book_verse/pages/bottom_pages/home_page.dart';
-import 'package:book_verse/pages/bottom_pages/user_profile%20page.dart';
+import 'package:book_verse/bottom_pages/cart_page.dart';
+import 'package:book_verse/bottom_pages/favourite_page.dart';
+import 'package:book_verse/bottom_pages/home_page.dart';
+import 'package:book_verse/bottom_pages/userprofile_page.dart';
+
+
 import 'package:material_ui/material_ui.dart';
 
 class DashboardPage extends StatefulWidget {
