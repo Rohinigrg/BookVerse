@@ -1,10 +1,4 @@
 class BookModel {
-  final String title;
-  final String author;
-  final String image;
-  final double price;
-  final String category;
-
   BookModel({
     required this.title,
     required this.author,
@@ -12,4 +6,10 @@ class BookModel {
     required this.price,
     required this.category,
   });
+
+  final String title;
+  final String author;
+  final String image;
+  final double price;
+  final String category;
 }

@@ -52,6 +52,26 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
+  fonts:
+    - family: Alice
+      fonts:
+        - asset: assets/fonts/Alice-Regular.ttf
+
+    - family: Alkalami
+      fonts:
+        - asset: assets/fonts/Alkalami-Regular.ttf 
+    
+    - family: InriaSans
+      fonts:
+        - asset: assets/fonts/InriaSans-Bold.ttf 
+  
+    - family: Jomolhari
+      fonts:
+        - asset: assets/fonts/Jomolhari-Regular.ttf 
+
+    - family: MadimiOne
+      fonts:
+        - asset: assets/fonts/MadimiOne-Regular.ttf 
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
