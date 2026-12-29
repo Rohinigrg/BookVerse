@@ -148,7 +148,55 @@ class CartPage extends StatelessWidget {
         ],
       ),
 
-      
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              cartItem(
+                image: 'assets/images/first_image.png',
+                title: 'This Other Eden',
+                author: 'Paul Harding',
+                quantity: '1',
+              ),
+
+              cartItem(
+                image: 'assets/images/second_image.png',
+                title: 'Mist and Furry',
+                author: 'sara j maas',
+                quantity: '1',
+              ),
+
+              cartItem(
+                image: 'assets/images/third_image.png',
+                title: 'Camber of Secrets',
+                author: 'j.k Rowling',
+                quantity: '1',
+              ),
+
+              const SizedBox(height: 40),
+
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: Colors.black12),
+                ),
+                child: Column(
+                  children: [
+                    priceRow('SubTotal', 'Rs 8000'),
+                    priceRow('Discount', 'Rs 100'),
+                    priceRow('Total', 'Rs 7900', isTotal: true),
+                  ],
+                ),
+              ),
+
+              
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
